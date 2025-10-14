@@ -1,5 +1,16 @@
 import Image from "next/image";
 
+// web app Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCoDodUbAPzT0-dwV_MHuFUPVGARYbPCIw",
+  authDomain: "mcst-as.firebaseapp.com",
+  projectId: "mcst-as",
+  storageBucket: "mcst-as.firebasestorage.app",
+  messagingSenderId: "240372662155",
+  appId: "1:240372662155:web:1c2b15526e4317ca60398e",
+  measurementId: "G-3L0FH5SVV7"
+};
+
 export default function Home() {
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
