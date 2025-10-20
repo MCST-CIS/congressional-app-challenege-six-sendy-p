@@ -9,6 +9,7 @@ export default function Navbar() {
     const tabs = [
         { name: "Home", path: "/home" },
         { name: "Animals", path: "/animals" },
+        { name: "Emergency", path: "/emergencies" },
     ];
 
     // using Tailwind

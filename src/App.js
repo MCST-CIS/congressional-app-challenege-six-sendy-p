@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Navbar from "./components/navbar";
 import Home from "./pages/home";
 import Animals from "./pages/animals";
+import Emergency from "./pages/emergency";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<Navigate to="/home" />} />
           <Route path="/home" element={<Home />} />
           <Route path="/animals" element={<Animals />} />
+          <Route path="/emergencies" element={<Emergency />} />
         </Routes>
       </div>
     </Router>
