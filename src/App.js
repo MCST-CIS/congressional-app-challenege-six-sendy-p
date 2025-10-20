@@ -11,6 +11,7 @@ function App() {
       <div className="p-6">
         <Routes>
           <Route path="/" element={<Navigate to="/home" />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/animals" element={<Animals />} />
         </Routes>
       </div>
