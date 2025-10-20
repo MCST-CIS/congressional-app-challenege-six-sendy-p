@@ -1,11 +1,20 @@
 import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from "./components/navbar";
 import Home from "./pages/home";
+import Animals from "./pages/animals";
 
 function App() {
   return (
-    <div className="App">
-      <Home/>
-    </div>
+    <Router>
+      <Navbar />
+      <div className="p-6">
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" />} />
+          <Route path="/animals" element={<Animals />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 

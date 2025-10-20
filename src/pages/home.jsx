@@ -1,31 +1,29 @@
-import React, { useRef } from "react";
-import { addDoc,collection } from "firebase/firestore";
-import { firestore } from "../firebase";
+import React, { useEffect } from "react";
+import { db } from "../firebase";
+import { collection, getDocs } from "firebase/firestore";
 
 export default function Home() {
-    const messageRef = useRef();
-    const ref = collection(firestore, "messages");
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const snapshot = await getDocs(collection(db, "students"));
+                snapshot.forEach((doc) => {
+                    console.log(doc.id, "=>", doc.data());
+                });
+            } catch (error) {
+                console.error("Error fetching data: ", error);
+            }
+        };
 
-    const handleSave = async(e) => {
-        e.preventDefault();
-        console.log(messageRef.current.value);
+        fetchData();
+    }, []);
 
-        let data = {
-            message:messageRef.current.value,
-        }
-        try {
-            addDoc(ref,data);
-        } catch (e) {
-            console.log(e);
-        }
-    };
     return (
-        <div>
-            <form onSubmit={handleSave}>
-                <label>Enter Message</label>
-                <input type="text" ref ={messageRef}/>
-                <button type="submit">Save</button>
-            </form>
+        <div className="p-6">
+            <h1 className="text-2xl font-bold text-green-700">Home</h1>
+            <p className="text-gray-600 mt-2">
+                this is the home page.
+            </p>
         </div>
-    )
+    );
 }
