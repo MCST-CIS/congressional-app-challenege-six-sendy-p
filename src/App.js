@@ -6,7 +6,8 @@ import Animals from "./pages/animals";
 import AnimalDetail from "./pages/animalDetail";
 import AddAnimal from "./pages/addAnimal";
 import Emergency from "./pages/emergency";
-
+import AddAnimal from "./pages/addAnimal";
+import CategoryPage from "./pages/categoryPage";
 function App() {
   return (
     <Router>
@@ -19,6 +20,8 @@ function App() {
           <Route path="/animals/add" element={<AddAnimal />} />
           <Route path="/animals/:id" element={<AnimalDetail />} />
           <Route path="/emergencies" element={<Emergency />} />
+          <Route path="/animals/add" element={<AddAnimal />} />
+          <Route path="/animals/:categoryId" element={<CategoryPage />} />
         </Routes>
       </div>
     </Router>

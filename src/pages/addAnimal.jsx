@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -14,3 +15,34 @@ export default function AddAnimal() {
         </div>
     );
 }
+=======
+// src/pages/AddAnimal.jsx
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { collection, addDoc } from "firebase/firestore";
+import { db } from "../firebase";
+
+export default function AddAnimal() {
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("");
+  const [gender, setGender] = useState("");
+  const [weight, setWeight] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await addDoc(collection(db, "animals"), { name, category, gender, weight });
+    navigate(`/animals/${category}`); // go back to the category page
+  };
+
+  return (
+    <form className="p-6 flex flex-col gap-4 max-w-md mx-auto" onSubmit={handleSubmit}>
+      <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} required />
+      <input placeholder="Category" value={category} onChange={e => setCategory(e.target.value)} required />
+      <input placeholder="Gender" value={gender} onChange={e => setGender(e.target.value)} />
+      <input placeholder="Weight" value={weight} onChange={e => setWeight(e.target.value)} />
+      <button type="submit">Add Animal</button>
+    </form>
+  );
+}
+>>>>>>> Stashed changes

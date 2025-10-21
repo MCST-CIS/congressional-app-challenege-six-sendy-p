@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 // this page can handle all animals instead of needing separate pages
 
 import React from "react";
@@ -41,3 +42,8 @@ export default function AnimalDetail() {
         </div>
     );
 }
+=======
+import { useParams } from "react-router-dom";
+
+const { id } = useParams();
+>>>>>>> Stashed changes
