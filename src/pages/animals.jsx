@@ -8,8 +8,10 @@ export default function Animals() {
             <h1 className="text-2xl font-bold text-red-700">Animals</h1>
 
             {/* Grid of animal buttons */}
+            {/* importing and looping with .map() */}
+            {/* each animal uses Reacr Router using Link that navigates to the animal id without reloading the page */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-                {animals.map((animal) => (
+                {animals.map((animal) => ( 
                     <Link
                         key={animal.id}
                         to={`/animals/${animal.id}`}
