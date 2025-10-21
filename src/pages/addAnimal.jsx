@@ -1,5 +1,6 @@
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -17,6 +18,8 @@ export default function AddAnimal() {
     );
 }
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 // src/pages/AddAnimal.jsx
@@ -49,6 +52,9 @@ export default function AddAnimal() {
   );
 }
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
