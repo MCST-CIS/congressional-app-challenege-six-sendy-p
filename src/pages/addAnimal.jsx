@@ -1,4 +1,5 @@
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -16,6 +17,8 @@ export default function AddAnimal() {
     );
 }
 =======
+=======
+>>>>>>> Stashed changes
 // src/pages/AddAnimal.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -45,4 +48,7 @@ export default function AddAnimal() {
     </form>
   );
 }
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
