@@ -5,9 +5,7 @@ import Home from "./pages/home";
 import Animals from "./pages/animals";
 import Emergency from "./pages/emergency";
 import AddAnimal from "./pages/addAnimal";
-import CategoryPage from "./pages/categoryPage";
-import AnimalDetails from "./pages/animalDetail";
-
+import CategoryPage from "./pages/CategoryPage";
 
 
 function App() {
@@ -19,10 +17,9 @@ function App() {
           <Route path="/" element={<Navigate to="/home" />} />
           <Route path="/home" element={<Home />} />
           <Route path="/animals" element={<Animals />} />
-          <Route path="/emergencies" element={<Emergency />} />
           <Route path="/animals/add" element={<AddAnimal />} />
           <Route path="/animals/:categoryId" element={<CategoryPage />} />
-          <Route path="/animal/:animalId" element={<AnimalDetail />} />
+          <Route path="/emergencies" element={<Emergency />} />
         </Routes>
       </div>
     </Router>
