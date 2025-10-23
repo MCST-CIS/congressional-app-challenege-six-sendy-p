@@ -1,43 +1,113 @@
-// this page can handle all animals instead of needing separate pages
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 
-import React from "react";
-// using useParams() to grab the URL after /animals/
-import { useParams, Link } from "react-router-dom";
-import { animals } from "../data/animals";
+export default function AnimalDetail({ animal }) {
+  const { id } = useParams(); // 🧠 grab unique animal ID from URL
+  const animalName = animal?.name || id || "Unknown_Animal";
 
-export default function AnimalDetail() {
-    const { id } = useParams();
-    const animal = animals.find((a) => a.id === id);
+  // ✅ Use a unique key per animal
+  const storageKey = `animalOrganizer_${animalName.replace(/\s+/g, "_")}`;
 
-    // if animal is not found in array a not found message is found
-    if (!animal) {
-        return (
-            <div className="p-6">
-                <h1 classNme="text-xl font-bold text-red-600">Animal not found</h1>
-                <Link to="/animals" className="text-red-700 underline mt-4 block">
-                    ← Back to Animals
-                </Link>
-            </div>
-        );
-    }
-
+  const [sections, setSections] = useState(() => {
+    const saved = localStorage.getItem(storageKey);
     return (
-        <div className="p-6">
-            <Link to="/animals" className="text-red-700 underline">
-                ← Back 
-            </Link>
-
-            <div className="mt-4 bg-white p-6 rounded-2xl shadow text-center">
-                <img
-                    src={animal.image}
-                    alt={animal.name}
-                    className="w-32 h-32 mx-auto mb-4 object-contain"
-                />
-                <h1 className="text-2xl font-bold text-red-700">{animal.name}</h1>
-                <p className="text-gray-600 mt-2">
-                    This page can later show the animal's health records, feeding logs, etc.
-                </p>
-            </div>
-        </div>
+      JSON.parse(saved) || [
+        {
+          name: "Feeding Schedule",
+          rows: [
+            ["Animal", "Food Type", "Time"],
+            [animalName, "Type of Food", "Time"],
+          ],
+        },
+        {
+          name: "Health Checkups",
+          rows: [
+            ["Animal", "Last Checkup", "Next Checkup"],
+            [animalName, "Date", "Date"],
+          ],
+        },
+      ]
     );
+  });
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(sections));
+  }, [sections, storageKey]);
+
+  const handleEdit = (sectionIndex, rowIndex, colIndex, value) => {
+    const updated = [...sections];
+    updated[sectionIndex].rows[rowIndex][colIndex] = value;
+    setSections(updated);
+  };
+
+  const addRow = (sectionIndex) => {
+    const updated = [...sections];
+    const cols = updated[sectionIndex].rows[0].length;
+    updated[sectionIndex].rows.push(new Array(cols).fill(""));
+    setSections(updated);
+  };
+
+  const addSection = () => {
+    setSections([
+      ...sections,
+      { name: `Section ${sections.length + 1}`, rows: [["New", "Data"]] },
+    ]);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-8">
+      <h1 className="text-3xl font-bold mb-4">
+        {animalName.replace("_", " ")} Details
+      </h1>
+
+      {/* Example animal info */}
+      <div className="bg-white rounded-lg shadow p-4 mb-8">
+        <p><strong>Species:</strong> {animal?.species || "Unknown"}</p>
+        <p><strong>Description:</strong> {animal?.description || "No description available."}</p>
+      </div>
+
+      <h2 className="text-2xl font-semibold mb-4 text-center">
+        {animalName.replace("_", " ")} Organizer
+      </h2>
+
+      <div className="flex flex-col gap-8">
+        {sections.map((section, sIdx) => (
+          <div key={sIdx} className="bg-white shadow-lg rounded-xl p-6">
+            <h3 className="text-xl font-semibold mb-4">{section.name}</h3>
+            <table className="w-full border-collapse border border-gray-300 text-sm">
+              <tbody>
+                {section.rows.map((row, rIdx) => (
+                  <tr key={rIdx}>
+                    {row.map((cell, cIdx) => (
+                      <td key={cIdx} className="border border-gray-300 p-2">
+                        <input
+                          value={cell}
+                          onChange={(e) =>
+                            handleEdit(sIdx, rIdx, cIdx, e.target.value)
+                          }
+                          className="w-full outline-none"
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <button
+              onClick={() => addRow(sIdx)}
+              className="mt-4 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+            >
+              + Add Row
+            </button>
+          </div>
+        ))}
+        <button
+          onClick={addSection}
+          className="self-center mt-6 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+        >
+          + Add Section
+        </button>
+      </div>
+    </div>
+  );
 }
